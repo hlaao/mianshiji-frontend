@@ -9,6 +9,8 @@ import Link from "next/link";
 import GlobalFooter from "@/components/GlobalFooter";
 import './index.css'
 import { menus } from "../../../config/menus";
+import { useSelector } from "react-redux";
+import { RootState } from "@/stores";
 
 /**
  * 搜索条
@@ -56,6 +58,9 @@ interface Props {
 
 export default function BasicLayout({ children }: Props) {
   const pathname = usePathname();
+
+  const loginUser = useSelector((state: RootState) => state.loginUser);
+
   return (
     <div
       id="basicLayout"
@@ -79,9 +84,9 @@ export default function BasicLayout({ children }: Props) {
           pathname,
         }}
         avatarProps={{
-          src: "/assets/logo.png",
+          src: loginUser.userAvatar || "/assets/logo.png",
           size: "small",
-          title: "aao",
+          title: loginUser.userName || "肯德基",
           render: (props, dom) => {
             return (
               <Dropdown
