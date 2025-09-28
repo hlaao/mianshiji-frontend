@@ -7,10 +7,11 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import GlobalFooter from "@/components/GlobalFooter";
-import './index.css'
+import "./index.css";
 import { menus } from "../../../config/menus";
 import { useSelector } from "react-redux";
 import { RootState } from "@/stores";
+import getAccessibleMenus from "@/access/menuAccess";
 
 /**
  * 搜索条
@@ -58,8 +59,11 @@ interface Props {
 
 export default function BasicLayout({ children }: Props) {
   const pathname = usePathname();
-
+  // 获取当前登录用户
   const loginUser = useSelector((state: RootState) => state.loginUser);
+
+  // 搜索框内容
+  // const [text, setText] = useState<string>("");
 
   return (
     <div
@@ -134,7 +138,7 @@ export default function BasicLayout({ children }: Props) {
         onMenuHeaderClick={(e) => console.log(e)}
         // 定义菜单
         menuDataRender={() => {
-          return menus;
+          return getAccessibleMenus(loginUser, menus);
         }}
         // 定义菜单项如何渲染
         menuItemRender={(item, dom) => (
@@ -143,6 +147,11 @@ export default function BasicLayout({ children }: Props) {
           </Link>
         )}
       >
+
+        {/*md 编辑器*/}
+        {/*<MdEditor value={text} onChange={setText} />*/}
+        {/*<MdViewer value={text} />*/}
+
         {children}
       </ProLayout>
     </div>

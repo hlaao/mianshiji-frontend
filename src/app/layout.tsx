@@ -7,6 +7,7 @@ import { Provider, useDispatch } from "react-redux";
 import store, { AppDispatch } from "@/stores";
 import { getLoginUserUsingGet } from "@/api/userController";
 import { setLoginUser } from "@/stores/loginUser";
+import AccessLayout from "@/access/AccessLayout";
 
 /**
  * 全局初始化逻辑
@@ -27,17 +28,18 @@ const InitLayout: React.FC<
     const res = await getLoginUserUsingGet();
     if (res.data) {
       // 更新全局用户状态
-
+      dispatch(setLoginUser(res.data));
     } else {
-      setTimeout(() => {
-        const testUser = {
-          userName: "测试用户",
-          userProfile: "暂无简介",
-          userAvatar: "/assets/logo.png",
-          userRole: "guest"
-        };
-        dispatch(setLoginUser(testUser));
-      }, 3000);
+      // 用于测试
+      // setTimeout(() => {
+      //   const testUser = {
+      //     userName: "测试用户",
+      //     userProfile: "暂无简介",
+      //     userAvatar: "/assets/logo.png",
+      //     userRole: ACCESS_ENUM.ADMIN
+      //   };
+      //   dispatch(setLoginUser(testUser));
+      // }, 3000);
     }
     console.log("init...");
   }, []);
@@ -57,7 +59,11 @@ export default function RootLayout({
     <AntdRegistry>
       <Provider store={store}>
         <InitLayout>
-          <BasicLayout>{children}</BasicLayout>
+          <BasicLayout>
+            <AccessLayout>
+              {children}
+            </AccessLayout>
+          </BasicLayout>
         </InitLayout>
       </Provider>
     </AntdRegistry>
